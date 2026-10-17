@@ -167,6 +167,12 @@ _monitor-gpu() {
 
 # --------------------------------------------------------- #
 
+_dpsa() {
+    docker ps -a --format "table {{.ID}}\t{{.Names}}\t{{.Command}}\t{{.Status}}\t{{.Ports}}"
+}
+
+# --------------------------------------------------------- #
+
 _test_hello() {
     echo "Hello, test"
 }
