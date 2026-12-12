@@ -41,6 +41,7 @@ _reboot() {
 }
 _logout() {
     # niri msg action quit;
+    # niri msg action quit --skip-confirmation
     echo "NOTE: current niri action quit can't back you login\n    - find alternative";
 }
 
@@ -99,6 +100,7 @@ _eza() {
 }
 
 alias ls="_eza"
+alias _ls="_eza"
 
 # --------------------------------------------------------- #
 
@@ -156,13 +158,47 @@ _niri-pick-cast_window() {
 
 _monitor-hardware() {
     mkdir -p ~/.monitor/monitor-hardware;
-    cd ~/.monitor/monitor-hardware;
+    cd ~/.monitor/monitor-hardware || exit 1;
+    # echo "$(pwd)";
+    sleep 0.5;
     btop;
 }
 _monitor-gpu() {
     mkdir -p ~/.monitor/monitor-gpu;
-    cd ~/.monitor/monitor-gpu;
-   watch -n 0.5 nvidia-smi; 
+    cd ~/.monitor/monitor-gpu || exit 1;
+    # echo "$(pwd)";
+    sleep 0.5;
+    watch -n 0.5 nvidia-smi; 
+}
+
+# --------------------------------------------------------- #
+
+_switch-dbrowser() {
+    # args:
+    # 1. firefox
+    # 2. firefox-dev
+    # 3. chrome
+    # 4. current (show default browser)
+    local desktop_file
+
+    case "$1" in
+        current)
+            echo "current: $(xdg-settings get default-web-browser)";
+            return 0;
+            ;;
+        firefox) desktop_file="firefox.desktop" ;;
+        firefox-dev) desktop_file="firefox-developer-edition.desktop" ;;
+        chrome) desktop_file="com.google.Chrome.desktop" ;;
+        *)
+            echo "usage: _switch-dbrowser <firefox|firefox-dev|chrome|current>";
+            echo "current: $(xdg-settings get default-web-browser)";
+            return 1;
+            ;;
+    esac
+
+    xdg-settings set default-web-browser "$desktop_file";
+
+    echo "default browser: $(xdg-settings get default-web-browser)";
 }
 
 # --------------------------------------------------------- #
@@ -178,3 +214,6 @@ _test_hello() {
 }
 . "/home/pr/.deno/env"
 source /home/pr/.local/share/bash-completion/completions/deno.bash
+
+# Hermes Agent command
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac

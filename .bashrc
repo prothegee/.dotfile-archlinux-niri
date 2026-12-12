@@ -175,3 +175,6 @@ export SDKMAN_DIR="$HOME/.sdkman"
 export PATH=/home/pr/.opencode/bin:$PATH
 . "/home/pr/.deno/env"
 source /home/pr/.local/share/bash-completion/completions/deno.bash
+
+
+[[ -s "/home/pr/.gvm/scripts/gvm" ]] && source "/home/pr/.gvm/scripts/gvm"
